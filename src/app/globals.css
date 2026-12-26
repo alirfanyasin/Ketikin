@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--ff-serif), Georgia, serif;
+  --font-mono: var(--ff-mono), ui-monospace, monospace;
 }
 
+@theme {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+}
+
+/* terang: kertas & tinta */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --paper: #f1ede4;
+  --paper-2: #e9e4d8;
+  --ink: #1b1a17;
+  --ink-2: #4a4740;
+  --muted: #8c867a;
+  --faint: #b9b2a4;
+  --rule: #d8d1c2;
+  --accent: #c4381c;
+}
+
+/* gelap: arang hangat & krem */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #171614;
+    --paper-2: #201e1b;
+    --ink: #ece6d8;
+    --ink-2: #bdb6a6;
+    --muted: #8a8477;
+    --faint: #57524a;
+    --rule: #33302a;
+    --accent: #e5603f;
   }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #171614;
+  --paper-2: #201e1b;
+  --ink: #ece6d8;
+  --ink-2: #bdb6a6;
+  --muted: #8a8477;
+  --faint: #57524a;
+  --rule: #33302a;
+  --accent: #e5603f;
+}
+
+/* ikon tombol tema mengikuti tema aktif */
+.icon-moon { display: block; }
+.icon-sun { display: none; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="dark"] .icon-sun { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-moon { display: none; }
+  :root:not([data-theme="light"]) .icon-sun { display: block; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.25s, color 0.25s;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "ss02", "zero";
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* garis buku tulis di belakang kata */
+.ruled {
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--color-rule) calc(100% - 1px));
+  background-size: 100% var(--line);
+}
+
+.caret {
+  animation: blink 1.05s steps(1) infinite;
+}
+.is-typing .caret {
+  animation: none;
+}
+
+@keyframes blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
